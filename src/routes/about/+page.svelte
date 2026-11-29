@@ -44,5 +44,5 @@
     The largest is the CIRCT WebAssembly worker in <code>src/runtime/circt-adapter.js</code>, which speaks that toolchain's filesystem and command ABI.
   </p>
 
-  <p><a href="https://github.com/samir-shah-ahmed/chip-design-tutorial">Source on GitHub</a></p>
+  <p><a href="https://github.com/samir-shah-ahmed/veribench">Source on GitHub</a></p>
 </div>

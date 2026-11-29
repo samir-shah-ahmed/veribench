@@ -66,7 +66,9 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_BASE: /chip-design-tutorial/
+          # The repository is samir-shah-ahmed/veribench. GitHub Pages serves
+          # this project site at https://samir-shah-ahmed.github.io/veribench/
+          VITE_BASE: /veribench/
 
       - uses: actions/upload-pages-artifact@v3
         with:

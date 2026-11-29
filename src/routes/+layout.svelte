@@ -30,6 +30,13 @@
   let slug = $derived($page.params.part ? `${$page.params.part}/${$page.params.name}` : '');
   let index = $derived(data.lessons.findIndex((lesson) => lesson.slug === slug));
   let lesson = $derived(index >= 0 ? data.lessons[index] : null);
+  let pageTitle = $derived(
+    lesson
+      ? `${lesson.title} · VeriBench`
+      : $page.url.pathname.endsWith('/about')
+        ? 'About · VeriBench'
+        : 'VeriBench'
+  );
 
   $effect(() => {
     if (browser) document.documentElement.classList.toggle('dark', $darkMode);
@@ -146,6 +153,10 @@
     return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   });
 </script>
+
+<svelte:head>
+  <title>{pageTitle}</title>
+</svelte:head>
 
 <div class="flex h-dvh flex-col bg-bg text-ink">
   <header class="flex items-center gap-2 border-b border-border bg-surface px-3 py-2">

@@ -59,7 +59,7 @@ export default {
   'boards/nano1k-blink': { title: 'Tang Nano 1K Blinky', focus: '/src/blink.sv' },
   'boards/primer20k': { title: 'Tang Primer 20K', focus: '/src/top.sv', top: 'top' },
 
-  // ── Chip concepts written in this repository, not in sv-tutorial ──────────
+  // ── Chip concepts written in this repository ──────────────────────────────
   'chip/number-systems': { title: 'Number Systems', focus: '/src/converter.sv', top: 'top' },
   'chip/boolean-algebra': { title: 'Boolean Algebra', focus: '/src/demorgan.sv', top: 'top' },
   'chip/comb-circuits': { title: 'Combinational Circuits', focus: '/src/adder4.sv' },

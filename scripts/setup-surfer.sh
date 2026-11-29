@@ -54,7 +54,7 @@ else
   cp -r "$TMP/extracted/." "$DEST/"
 fi
 
-echo "[setup-surfer] Applying sv-tutorial Surfer integration hooks..."
+echo "[setup-surfer] Applying VeriBench Surfer integration hooks..."
 node - "$DEST/index.html" "$DEST/integration.js" <<'NODE'
 const fs = require('fs');
 
@@ -106,7 +106,7 @@ function patchIndex(path) {
 }
 
 function patchIntegration(path) {
-  const shim = `// sv-tutorial Surfer integration shim
+  const shim = `// VeriBench Surfer integration shim
 // Provides a stable postMessage bridge and readiness events expected by the app.
 
 function register_message_listener() {

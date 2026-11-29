@@ -2,7 +2,15 @@
 
 VeriBench is an on-device learning bench for Verilog, FPGA design, and ASIC design. You edit a lesson, simulate it in the browser, and inspect the waveform. Nothing about the design is sent to a server.
 
-The app is a SvelteKit site. The same static build is what you install as a progressive web app and what the desktop shell packages.
+The app is a SvelteKit site. The same static build is what you install as a progressive web app and what the desktop shell packages. The npm package name is `veribench`. The GitHub repository is [samir-shah-ahmed/veribench](https://github.com/samir-shah-ahmed/veribench).
+
+## Published site
+
+Pushes to `main` run `.github/workflows/deploy.yml` and publish GitHub Pages at:
+
+https://samir-shah-ahmed.github.io/veribench/
+
+That workflow builds with `VITE_BASE=/veribench/`, so lesson links, assets, and the service worker are rooted at `/veribench/`. The manifest `start_url` and `scope` are `./`, resolved from the manifest URL. On the published site that is `/veribench/`. A local preview and the Electron shell serve the build at `/`, and the same relative manifest follows that root. Simulation on the published site still needs the `circt-wasm` release; without it the lessons open and Run reports that the runtime is missing.
 
 ## License
 
@@ -86,7 +94,7 @@ The sidebar order is the learning order.
 - **FPGA Design** — LUTs, flip-flops, block RAM, DSP, and routing; the Yosys / nextpnr / bitstream flow; timing; resource choices; clock enables; on-board debug.
 - **ASIC Design** — RTL to GDSII, standard cells and the sky130 and IHP PDKs, synthesis, floorplan through routing, static timing, DRC/LVS/signoff, scan, power and area, OpenLane and Tiny Tapeout, and how the same RTL diverges in the two flows.
 - **Tang Nano Boards** — 9K and 20K overviews plus blinky, buttons, UART, PWM, and display/HDMI lessons. 4K and 1K overviews and blinkies. A Primer 20K device note. Pin numbers are cited in the lesson; where two sources disagree, the lesson says so.
-- **Chip Design & EE Concepts** — short pages on number systems, Boolean algebra, CMOS, and the design flow. These were written in this repository. They are not the removed sv-tutorial tracks.
+- **Chip Design & EE Concepts** — short pages on number systems, Boolean algebra, CMOS, and the design flow. These were written in this repository.
 
 Each new lesson has a starter, a solution, and a testbench. The in-browser simulator checks the RTL. It does not run Yosys, nextpnr, or OpenROAD.
 
@@ -129,8 +137,9 @@ Pinned versions live in `scripts/toolchain.lock.sh`:
 - Node major: `22`
 - Emscripten (emsdk): `4.0.21`
 - CIRCT repo: `https://github.com/thomasnormal/circt.git`
-- CIRCT ref: `8e8ca87dcda1c8abd47103ae7789c8ed261d5de3`
-- LLVM submodule ref: `972cd847efb20661ea7ee8982dd19730aa040c75`
+- CIRCT ref: `8bcd565479190e5cc512a254d10cde513b2c123c`
+- LLVM submodule ref: `aa3d6b37c7945bfb4c261dd994689de2a2de25bf`
+- Surfer web build: the `pages_build` job on Surfer `main`, pinned by SHA-256 in `scripts/toolchain.lock.sh`
 
 `npm run check:req` checks the frontend tools. `npm run check:req:wasm` also checks `emcc`.
 

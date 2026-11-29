@@ -2,6 +2,7 @@
   "name": "VeriBench",
   "short_name": "VeriBench",
   "description": "On-device Verilog, FPGA, and ASIC lessons with in-browser simulation.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
